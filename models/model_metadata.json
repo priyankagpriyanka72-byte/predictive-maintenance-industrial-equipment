@@ -1,0 +1,235 @@
+{
+  "dataset_summary": {
+    "rows": 10000,
+    "columns": 14,
+    "column_names": [
+      "UDI",
+      "Product ID",
+      "Type",
+      "Air temperature [K]",
+      "Process temperature [K]",
+      "Rotational speed [rpm]",
+      "Torque [Nm]",
+      "Tool wear [min]",
+      "Machine failure",
+      "TWF",
+      "HDF",
+      "PWF",
+      "OSF",
+      "RNF"
+    ],
+    "missing_values_total": 0,
+    "missing_values_by_column": {
+      "UDI": 0,
+      "Product ID": 0,
+      "Type": 0,
+      "Air temperature [K]": 0,
+      "Process temperature [K]": 0,
+      "Rotational speed [rpm]": 0,
+      "Torque [Nm]": 0,
+      "Tool wear [min]": 0,
+      "Machine failure": 0,
+      "TWF": 0,
+      "HDF": 0,
+      "PWF": 0,
+      "OSF": 0,
+      "RNF": 0
+    },
+    "duplicate_rows": 0,
+    "target_distribution": {
+      "0": 9661,
+      "1": 339
+    },
+    "failure_rate_pct": 3.39,
+    "failure_mode_counts": {
+      "TWF": 46,
+      "HDF": 115,
+      "PWF": 95,
+      "OSF": 98,
+      "RNF": 19
+    },
+    "product_type_counts": {
+      "L": 6000,
+      "M": 2997,
+      "H": 1003
+    }
+  },
+  "cleaning_report": {
+    "initial_rows": 10000,
+    "duplicates_removed": 0,
+    "final_rows": 10000,
+    "missing_before": 0,
+    "missing_after": 0,
+    "imputed_columns": {}
+  },
+  "dropped_columns": [
+    "UDI",
+    "Product ID",
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF",
+    "Type"
+  ],
+  "feature_columns": [
+    "Type_encoded",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "Temperature difference [K]",
+    "Mechanical power [W]",
+    "Tool wear x Torque [min*Nm]",
+    "Torque to speed ratio [Nm/rpm]",
+    "Process to air temp ratio"
+  ],
+  "test_size": 0.2,
+  "random_state": 42,
+  "smote_summary": {
+    "train_before": {
+      "0": 7729,
+      "1": 271
+    },
+    "train_after_smote": {
+      "0": 7729,
+      "1": 7729
+    },
+    "test_untouched": {
+      "0": 1932,
+      "1": 68
+    }
+  },
+  "cv_results": {
+    "Random Forest": {
+      "accuracy_mean": 0.9789,
+      "precision_mean": 0.645,
+      "recall_mean": 0.8449,
+      "f1_mean": 0.7308,
+      "roc_auc_mean": 0.9789,
+      "accuracy_std": 0.0031,
+      "precision_std": 0.0413,
+      "recall_std": 0.0402,
+      "f1_std": 0.0354,
+      "roc_auc_std": 0.01
+    },
+    "Gradient Boosting": {
+      "accuracy_mean": 0.979,
+      "precision_mean": 0.6445,
+      "recall_mean": 0.8523,
+      "f1_mean": 0.7334,
+      "roc_auc_mean": 0.9762,
+      "accuracy_std": 0.0017,
+      "precision_std": 0.0269,
+      "recall_std": 0.0265,
+      "f1_std": 0.0194,
+      "roc_auc_std": 0.011
+    }
+  },
+  "selection_info": {
+    "best_model_name": "Gradient Boosting",
+    "criterion": "Equal-weighted average of F1-score and Recall (0.5 * F1 + 0.5 * Recall)",
+    "selection_scores": {
+      "Random Forest": 0.7598,
+      "Gradient Boosting": 0.7667
+    },
+    "best_f1_score": 0.6951,
+    "best_recall": 0.8382,
+    "best_selection_score": 0.7667
+  },
+  "feature_importances": {
+    "Random Forest": [
+      {
+        "feature": "Torque to speed ratio [Nm/rpm]",
+        "importance": 0.156972
+      },
+      {
+        "feature": "Mechanical power [W]",
+        "importance": 0.14587
+      },
+      {
+        "feature": "Rotational speed [rpm]",
+        "importance": 0.140279
+      },
+      {
+        "feature": "Torque [Nm]",
+        "importance": 0.139647
+      },
+      {
+        "feature": "Tool wear [min]",
+        "importance": 0.137471
+      },
+      {
+        "feature": "Tool wear x Torque [min*Nm]",
+        "importance": 0.104761
+      },
+      {
+        "feature": "Temperature difference [K]",
+        "importance": 0.062877
+      },
+      {
+        "feature": "Process to air temp ratio",
+        "importance": 0.051505
+      },
+      {
+        "feature": "Air temperature [K]",
+        "importance": 0.027811
+      },
+      {
+        "feature": "Process temperature [K]",
+        "importance": 0.017054
+      },
+      {
+        "feature": "Type_encoded",
+        "importance": 0.015754
+      }
+    ],
+    "Gradient Boosting": [
+      {
+        "feature": "Torque to speed ratio [Nm/rpm]",
+        "importance": 0.316137
+      },
+      {
+        "feature": "Mechanical power [W]",
+        "importance": 0.213166
+      },
+      {
+        "feature": "Tool wear [min]",
+        "importance": 0.148072
+      },
+      {
+        "feature": "Rotational speed [rpm]",
+        "importance": 0.110891
+      },
+      {
+        "feature": "Temperature difference [K]",
+        "importance": 0.100415
+      },
+      {
+        "feature": "Tool wear x Torque [min*Nm]",
+        "importance": 0.067144
+      },
+      {
+        "feature": "Torque [Nm]",
+        "importance": 0.015131
+      },
+      {
+        "feature": "Air temperature [K]",
+        "importance": 0.00961
+      },
+      {
+        "feature": "Type_encoded",
+        "importance": 0.009607
+      },
+      {
+        "feature": "Process to air temp ratio",
+        "importance": 0.004916
+      },
+      {
+        "feature": "Process temperature [K]",
+        "importance": 0.004912
+      }
+    ]
+  }
+}
